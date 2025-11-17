@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Meta tag wajib untuk memastikan responsivitas di perangkat mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤️ 3rd Anniversary Love Adventure ❤️</title>
+    
+    <!-- Memuat CDN Tailwind CSS untuk gaya minimalis dan modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Memuat font Serif premium: Playfair Display dari Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Konfigurasi Tailwind & Font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#B8860B', // Emas lembut
+                        'background': '#FAF8F7', // Putih pudar/krem
+                        'text-dark': '#3C3C3C',
+                        'love-red': '#E94E77', // Merah muda untuk game
+                        'inactive-gray': '#E0E0E0', // Abu-abu untuk hati non-aktif
+                    },
+                    fontFamily: {
+                        'serif-premium': ['"Playfair Display"', 'serif'],
+                        'sans-inter': ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Gaya kustom untuk efek typewriter */
+        .typewriter-cursor {
+            border-right: 2px solid #3C3C3C;
+            animation: blink-cursor 0.75s step-end infinite;
+        }
+
+        /* Keyframes untuk kursor berkedip */
+        @keyframes blink-cursor {
+            from, to { border-color: transparent }
+            50% { border-color: #3C3C3C; }
+        }
+
+        /* Gaya untuk fade-in saat scroll */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gaya untuk Galeri Foto (3x3 grid) */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem; /* Jarak antar foto */
+        }
+
+        /* Responsivitas untuk Galeri (Mobile: 2x2 atau 1 kolom, Tablet/Desktop: 3x3) */
+        @media (max-width: 767px) {
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr); /* Mobile: 2 kolom */
+                gap: 1rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .photo-grid {
+                grid-template-columns: 1fr; /* Sangat kecil: 1 kolom */
+                gap: 1rem;
+            }
+        }
+
+        /* Gaya kustom untuk Canvas Game */
+        #gameCanvas {
+            border: 2px solid #B8860B;
+            border-radius: 0.5rem;
+            background-color: #ffffff;
+            touch-action: manipulation; /* Memperbaiki isu touch di mobile */
+        }
+
+        /* Animasi Hati Kemenangan */
+        .heart-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .heart {
+            font-size: 10rem;
+            color: #E94E77;
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Gaya Modal Kustom */
+        .custom-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+        }
+        
+        /* Gaya untuk Hati Interaktif (Q5) */
+        .interactive-heart {
+            cursor: pointer;
+            font-size: 2rem;
+            transition: color 0.2s;
+        }
+
+    </style>
+</head>
+<body class="bg-background text-text-dark font-sans-inter antialiased">
+
+    <!-- 1. HEADER UTAMA -->
+    <header class="h-screen flex flex-col items-center justify-center p-8 text-center bg-stone-100/50">
+        <h1 class="font-serif-premium text-6xl md:text-8xl font-bold text-primary mb-4 animate-pulse-slow">
+            3
+        </h1>
+        <h2 class="font-serif-premium text-3xl md:text-5xl font-light mb-6 text-text-dark">
+            Tiga Tahun Kebahagiaan Abadi
+        </h2>
+        <p id="tagline" class="text-lg md:text-xl font-sans-inter text-text-dark/80 tracking-widest min-h-8">
+            <!-- Tagline akan diisi oleh JavaScript Typewriter -->
+        </p>
+        <div class="mt-12">
+            <a href="#our-journey" class="py-3 px-8 text-sm md:text-base border border-primary text-primary hover:bg-primary hover:text-white transition-all duration-300 rounded-full font-medium shadow-md">
+                Lihat Kisah Kita
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-6 md:p-12">
+
+        <!-- 2. OUR JOURNEY (Garis Waktu) -->
+        <section id="our-journey" class="fade-in-section py-20">
+            <h2 class="text-4xl font-serif-premium font-bold text-center mb-16 text-primary">
+                Perjalanan Kita
+            </h2>
+            
+            <div class="space-y-12 md:space-y-0 md:grid md:grid-cols-3 md:gap-12">
+                
+                <!-- Momen 1 (Tahun 1) -->
+                <div class="flex flex-col items-center text-center fade-in-section">
+                    <div class="w-16 h-16 bg-primary/20 text-primary flex items-center justify-center rounded-full mb-4 text-3xl font-bold font-serif-premium shadow-lg">
+                        1
+                    </div>
+                    <h3 class="text-xl font-serif-premium font-bold mb-2 text-text-dark">
+                        Awal Kisah
+                    </h3>
+                    <p class="text-sm text-gray-600">
+                       7 Maret 2022
+                    </p>
+                    <p class="mt-3 text-gray-700">
+                        Pertemuan yang diatur oleh takdir, merupakan pertemuan yang harus terjadi.
+                    </p>
+                </div>
+                
+                <!-- Momen 2 (Tahun 2) -->
+                <div class="flex flex-col items-center text-center fade-in-section">
+                    <div class="w-16 h-16 bg-primary/40 text-primary flex items-center justify-center rounded-full mb-4 text-3xl font-bold font-serif-premium shadow-lg">
+                        2
+                    </div>
+                    <h3 class="text-xl font-serif-premium font-bold mb-2 text-text-dark">
+                        Ikrar Abadi
+                    </h3>
+                    <p class="text-sm text-gray-600">
+                        19 November 2022
+                    </p>
+                    <p class="mt-3 text-gray-700">
+                        Awal dari keseriusan cinta kita dan itu takdir yang mengarahkan.
+                    </p>
+                </div>
+                
+                <!-- Momen 3 (Tahun 3) -->
+                <div class="flex flex-col items-center text-center fade-in-section">
+                    <div class="w-16 h-16 bg-primary/60 text-primary flex items-center justify-center rounded-full mb-4 text-3xl font-bold font-serif-premium shadow-lg">
+                        3
+                    </div>
+                    <h3 class="text-xl font-serif-premium font-bold mb-2 text-text-dark">
+                        Membangun Mimpi
+                    </h3>
+                    <p class="text-sm text-gray-600">
+                        Hari Ini
+                    </p>
+                    <p class="mt-3 text-gray-700">
+                        Setiap hari adalah babak baru. Muali hari ini babak baru kehidupan kita akan dimulai.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. PHOTO GALLERY -->
+        <section id="gallery" class="fade-in-section py-20">
+            <h2 class="text-4xl font-serif-premium font-bold text-center mb-10 text-primary">
+                Kenangan Indah Kita
+            </h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                Kumpulan momen-momen terbaik yang telah kita abadikan selama tiga tahun ini.
+            </p>
+
+            <div class="photo-grid">
+                <!-- Gunakan placeholder image yang responsif -->
+                
+                <!-- Baris 1 -->
+                <img src="img/Mounthversary ke 23.png" alt="Kenangan 1" class="w-full h-full object-cover rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                <img src="img/66928445-F5FD-4E00-8083-116F33EA4AC0.jpg" alt="Kenangan 2" class="w-full h-full object-cover rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                <img src="img/WhatsApp Image 2025-06-07 at 16.11.15_d4986164.jpg" alt="Kenangan 3" class="w-full h-full object-cover rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                
+                <!-- Baris 2 -->
+                <img src="https://placehold.co/400x500/A08F79/FFFFFF?text=Foto+4" alt="Kenangan 4" class="w-full h-full object-cover rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                <img src="https://placehold.co/400x400/9C8975/FFFFFF?text=Foto+5" alt="Kenangan 5" class="w-full h-full object-cover rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                <img src="https://placehold.co/400x450/B8860B/FFFFFF?text=Foto+6" alt="Kenangan 6" class="w-full h-full object-cover rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                
+                <!-- Baris 3 -->
+                <img src="https://placehold.co/400x450/CDB8A4/FFFFFF?text=Foto+7" alt="Kenangan 7" class="w-full h-full object-cover rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                <img src="https://placehold.co/400x400/B6A592/FFFFFF?text=Foto+8" alt="Kenangan 8" class="w-full h-full object-cover rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                <img src="https://placehold.co/400x500/A08F79/FFFFFF?text=Foto+9" alt="Kenangan 9" class="w-full h-full object-cover rounded-lg shadow-lg hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+            </div>
+
+            <!-- Catatan: Untuk penggunaan nyata, ganti URL placeholder dengan foto asli Anda. -->
+        </section>
+        
+        <!-- 4. GAME PETUALANGAN CINTA (Game Lari Halang Rintang) -->
+        <section id="game-section" class="fade-in-section py-20 text-center">
+            <h2 class="text-4xl font-serif-premium font-bold text-center mb-6 text-love-red">
+                Game Petualangan Cinta
+            </h2>
+            <p class="text-gray-600 mb-6">
+                Lompati rintangan dan kumpulkan 5 Hati (Love) untuk memenangkan kejutan!
+            </p>
+
+            <!-- Area Status Game -->
+            <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4 mb-4 font-sans-inter font-medium text-lg">
+                <p>Hati Terkumpul: <span id="love-count" class="text-love-red font-bold">0</span> / 5</p>
+                <button id="startGameButton" class="bg-primary hover:bg-primary/80 text-white py-2 px-6 rounded-lg transition-colors duration-200 shadow-md">
+                    Mulai Game
+                </button>
+                <!-- Tombol baru untuk menghapus semua data jawaban -->
+                <button id="clearAnswersButton" class="bg-gray-400 hover:bg-gray-500 text-white py-2 px-6 rounded-lg transition-colors duration-200 shadow-md text-sm">
+                    Hapus Semua Jawaban
+                </button>
+            </div>
+
+            <!-- Canvas Game -->
+            <div class="flex justify-center w-full">
+                <canvas id="gameCanvas" width="800" height="200" class="w-full max-w-4xl"></canvas>
+            </div>
+            <p class="text-sm text-gray-500 mt-2">
+                Tekan **Spacebar**, **klik**, atau **sentuh** layar untuk melompat! Hati-hati dengan Halang Rintang!
+            </p>
+        </section>
+        
+        <!-- 4B. RINGKASAN JAWABAN KUIS (AREA BARU UNTUK JAWABAN) -->
+        <section id="answer-summary" class="fade-in-section py-10 hidden">
+            <h2 class="text-3xl font-serif-premium font-bold text-center mb-8 text-primary">
+                Ringkasan Jawaban Kita
+            </h2>
+            <div id="answersContainer" class="max-w-2xl mx-auto space-y-4 text-left">
+                <!-- Jawaban akan dirender di sini oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- 5. A PROMISE (Kotak Teks Penutup) -->
+        <section id="promise" class="fade-in-section py-20">
+            <div class="max-w-3xl mx-auto bg-white p-10 md:p-16 rounded-xl shadow-2xl border-t-8 border-primary/70 text-center">
+                <p class="text-lg font-serif-premium italic mb-8 leading-relaxed text-gray-700">
+                    "Tiga tahun telah berlalu, namun setiap hari terasa seperti awal yang baru. Kau adalah pelabuhan dan petualangan, ketenangan dan kegembiraan, semua yang pernah kuimpikan dalam satu jiwa. Kau adalah bukti bahwa cinta sejati itu nyata."
+                </p>
+                
+                <h2 class="text-3xl font-serif-premium font-bold text-primary mb-6">
+                    Sebuah Janji
+                </h2>
+                
+                <p class="text-base font-sans-inter text-text-dark/90">
+                    Untukmu, masa depanku. Aku berjanji untuk terus mencintaimu lebih dari hari kemarin, dan kurang dari hari esok. Aku berjanji untuk tetap menjadi rumah yang hangat, telinga yang mendengarkan, dan pasangan yang setia—dalam tawa dan air mata. Selamanya.
+                </p>
+                
+                <p class="mt-8 text-lg font-serif-premium font-bold text-primary">
+                    — Kekasihmu & Suami Masa Depanmu
+                </p>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- MODAL KUSTOM UNTUK PERTANYAAN/PESAN -->
+    <div id="customModal" class="custom-modal hidden">
+        <div class="bg-white p-8 rounded-xl shadow-2xl max-w-md w-full text-center border-t-4 border-love-red">
+            <h3 id="modalTitle" class="text-2xl font-serif-premium font-bold mb-4 text-love-red">Hati Cinta Ditemukan!</h3>
+            <p id="modalMessage" class="mb-6 text-gray-700">Di mana kencan pertama kita?</p>
+            
+            <!-- Area Tampilan Level Hati Interaktif (Q5) -->
+            <div id="loveLevelDisplay" class="flex justify-center space-x-1 mb-4 hidden">
+                <!-- Hati interaktif akan di-generate oleh JS -->
+            </div>
+
+            <!-- Input teks (hanya untuk Q1-Q4) -->
+            <input type="text" id="answerInput" placeholder="Ketik jawabanmu di sini..." class="w-full p-3 border border-gray-300 rounded-lg focus:border-love-red focus:ring focus:ring-love-red/50 mb-4">
+            
+            <p id="modalFeedback" class="text-sm text-red-500 mb-4 hidden"></p>
+            
+            <!-- Tombol Jawab -->
+            <div id="answerButtons">
+                <button id="submitAnswerButton" class="bg-love-red hover:bg-love-red/80 text-white py-2 px-6 rounded-full font-bold transition-colors duration-200">
+                    Jawab
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ANIMASI KEMENANGAN HATI -->
+    <div id="winAnimation" class="heart-animation hidden">
+        <div class="heart">❤️</div>
+        <h2 class="text-4xl font-serif-premium font-bold mt-8 text-love-red">
+            ❤️❤️ Jawaban Terbaik Sedunia! ❤️❤️
+        </h2>
+        <p class="text-xl text-gray-600 mt-4">
+            Cinta kita adalah petualangan terbaik! <br> Aku tak sabar untuk menghabiskan selamanya bersamamu.
+        </p>
+        <!-- Tombol Restart/Kembali ke Menu Utama yang baru ditambahkan -->
+        <button id="restartButton" class="mt-8 bg-primary hover:bg-primary/80 text-white py-3 px-8 rounded-full font-bold transition-colors duration-300 shadow-xl text-lg">
+            Kembali ke Menu Utama / Main Lagi
+        </button>
+    </div>
+
+    <!-- Footer Sederhana -->
+    <footer class="text-center py-6 text-sm text-gray-500 border-t border-gray-200 mt-12">
+        &copy; 2025 - Tiga Tahun Kita. Dirancang dengan Cinta.
+    </footer>
+
+    <!-- JAVASCRIPT LENGKAP (Typewriter, Fade-in & Game Logic) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- 1. Efek Typewriter pada Tagline & Smooth Scroll ---
+            const taglineElement = document.getElementById('tagline');
+            const fullText = "Sebuah kisah cinta yang ditulis oleh takdir.";
+            let charIndex = 0;
+            let cursorElement;
+
+            function typeWriter() {
+                if (charIndex < fullText.length) {
+                    if (!cursorElement) {
+                        cursorElement = document.createElement('span');
+                        cursorElement.classList.add('typewriter-cursor');
+                        taglineElement.appendChild(cursorElement);
+                    }
+                    const textNode = document.createTextNode(fullText.charAt(charIndex));
+                    taglineElement.insertBefore(textNode, cursorElement);
+                    charIndex++;
+                    setTimeout(typeWriter, 75);
+                } else {
+                    if (cursorElement) {
+                        cursorElement.remove();
+                    }
+                }
+            }
+            setTimeout(typeWriter, 500);
+
+            // Efek Fade-in Saat Scrolling
+            const sections = document.querySelectorAll('.fade-in-section');
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { root: null, rootMargin: '0px', threshold: 0.1 });
+            sections.forEach(section => observer.observe(section));
+            
+            // Smooth scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+
+            // --- 2. LOGIKA GAME PETUALANGAN CINTA ---
+            const canvas = document.getElementById('gameCanvas');
+            const ctx = canvas.getContext('2d');
+            const startGameButton = document.getElementById('startGameButton');
+            const clearAnswersButton = document.getElementById('clearAnswersButton'); // Tombol Hapus Jawaban
+            const loveCountElement = document.getElementById('love-count');
+            const modal = document.getElementById('customModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+            const answerInput = document.getElementById('answerInput');
+            const submitAnswerButton = document.getElementById('submitAnswerButton');
+            const modalFeedback = document.getElementById('modalFeedback');
+            const winAnimation = document.getElementById('winAnimation');
+            const answersContainer = document.getElementById('answersContainer');
+            const summarySection = document.getElementById('answer-summary'); 
+            const restartButton = document.getElementById('restartButton');
+            const loveLevelDisplay = document.getElementById('loveLevelDisplay');
+            
+            // Data Pertanyaan 
+            const QUESTIONS = [
+                { q: "Apa Harapan untuk kita?", type: "freetext" },
+                { q: "Bagaimana perasaan kamu untuk 3 tahun ini?", type: "freetext" },
+                { q: "Film yang paling kamu ingat selama kita nonton bersama?", type: "freetext" },
+                { q: "Tempat yang paling kamu sukai yang pernah kita kunjungi bersama?", type: "freetext" },
+                // Q5 yang baru: Level Rating
+                { q: "Seberapa besar rasa cintamu ke aku?", type: "level_rating" } 
+            ];
+
+            // Variabel Game
+            let gameRunning = false;
+            let player;
+            let loves = []; 
+            let obstacles = [];
+            let lovesCollected = 0; 
+            let gameSpeed = 3; // Kecepatan dikembalikan ke 3
+            let obstacleTimer = 0;
+            const ITEM_INTERVAL = 150; 
+            const PLAYER_SIZE = 20;
+            const FLOOR_HEIGHT = 20;
+            let storedAnswers = []; // Array untuk menyimpan jawaban
+            let selectedLoveLevel = 0; // State untuk Q5 rating
+
+            // Kelas Player (Hati)
+            class Player {
+                constructor() {
+                    this.x = 50;
+                    this.y = canvas.height - FLOOR_HEIGHT; 
+                    this.size = PLAYER_SIZE;
+                    this.velocityY = 0;
+                    this.gravity = 0.5;
+                    this.isJumping = false;
+                }
+                
+                draw() {
+                    ctx.fillStyle = '#E94E77'; 
+                    // Gambar Player: Kotak Merah Muda
+                    ctx.fillRect(this.x, this.y - this.size, this.size, this.size); 
+                }
+
+                update() {
+                    // Terapkan Gravitasi
+                    this.y += this.velocityY;
+                    this.velocityY += this.gravity;
+
+                    // Batasi di lantai
+                    if (this.y > canvas.height - FLOOR_HEIGHT) { 
+                        this.y = canvas.height - FLOOR_HEIGHT;
+                        this.isJumping = false;
+                        this.velocityY = 0;
+                    }
+                }
+
+                jump() {
+                    if (!this.isJumping) {
+                        this.isJumping = true;
+                        this.velocityY = -12; // Kekuatan lompatan (tetap di 12 agar bisa mencapai hati yang tinggi)
+                    }
+                }
+            }
+
+            // Kelas Love (Item Koleksi)
+            class Love {
+                constructor(x, y) {
+                    this.x = x;
+                    this.size = 20;
+                    // Y adalah titik tengah item
+                    this.y = y; 
+                }
+
+                draw() {
+                    // Menggambar bentuk hati (emoji)
+                    ctx.font = '20px sans-serif';
+                    ctx.fillText('❤️', this.x, this.y + (this.size / 2)); // Posisi Y disesuaikan untuk emoji
+                }
+
+                update() {
+                    this.x -= gameSpeed;
+                }
+            }
+
+            // Kelas Obstacle (Halang Rintang)
+            class Obstacle {
+                constructor(x) {
+                    this.x = x;
+                    this.width = 15;
+                    this.height = 30; 
+                    this.y = canvas.height - FLOOR_HEIGHT; // Mulai dari atas lantai
+                }
+
+                draw() {
+                    ctx.fillStyle = '#4B3F3A'; // Coklat tua/abu-abu
+                    ctx.fillRect(this.x, this.y - this.height, this.width, this.height);
+                }
+
+                update() {
+                    this.x -= gameSpeed;
+                }
+            }
+
+            // Fungsi untuk mereset hanya state game (mempertahankan jawaban)
+            function resetGameState() {
+                canvas.width = canvas.clientWidth;
+                canvas.height = 200; 
+
+                player = new Player();
+                loves = [];
+                obstacles = []; 
+                // PENTING: lovesCollected direset ke jumlah jawaban yang sudah ada
+                lovesCollected = storedAnswers.length; 
+                loveCountElement.textContent = lovesCollected;
+                gameSpeed = 3; 
+                obstacleTimer = 0;
+                
+                winAnimation.classList.add('hidden');
+                modal.classList.add('hidden');
+                
+                // Atur teks tombol Mulai Game berdasarkan status jawaban
+                if (lovesCollected === QUESTIONS.length) {
+                    startGameButton.textContent = "Ulangi Game";
+                    summarySection.classList.remove('hidden'); // Pastikan ringkasan terlihat
+                } else if (lovesCollected > 0) {
+                    startGameButton.textContent = "Lanjutkan Game";
+                    summarySection.classList.remove('hidden');
+                } else {
+                    startGameButton.textContent = "Mulai Game";
+                    summarySection.classList.add('hidden');
+                }
+                
+                startGameButton.disabled = false;
+                gameRunning = false; 
+
+                draw();
+            }
+            
+            // Fungsi untuk mereset game dan menghapus semua jawaban
+            function fullReset() {
+                // Konfirmasi kustom (simulasi)
+                if (!confirm('Apakah Anda yakin ingin menghapus semua riwayat jawaban dan memulai petualangan cinta dari awal?')) {
+                    return;
+                }
+                storedAnswers = []; // Hapus jawaban
+                renderAnswers(); // Kosongkan tampilan
+                resetGameState(); // Reset game state
+            }
+
+            function spawnLove() {
+                if (lovesCollected < QUESTIONS.length) {
+                    // Y acak, antara 70px hingga 140px dari lantai (Ketinggian lompatan aman)
+                    const randomY = canvas.height - FLOOR_HEIGHT - (Math.floor(Math.random() * 70) + 70); 
+                    loves.push(new Love(canvas.width, randomY));
+                }
+            }
+            
+            function spawnObstacle() {
+                obstacles.push(new Obstacle(canvas.width));
+            }
+
+            // Fungsi Utama Game Loop
+            function gameLoop() {
+                if (!gameRunning) return;
+
+                // 1. Update Game State
+                player.update();
+                
+                // Hasilkan Item
+                obstacleTimer++;
+                if (obstacleTimer > ITEM_INTERVAL) {
+                    // Jika belum semua Love terkumpul, 50/50 Love atau Obstacle
+                    if (lovesCollected < QUESTIONS.length) { 
+                        if (Math.random() < 0.5) { 
+                            spawnLove();
+                        } else {
+                            spawnObstacle();
+                        }
+                    } else {
+                        // Jika sudah 5 Love terkumpul (menunggu Q5 selesai), hanya hasilkan obstacle
+                        spawnObstacle();
+                    }
+                    obstacleTimer = 0;
+                }
+
+                // Update dan Hapus Item yang Lolos
+                loves = loves.filter(love => {
+                    love.update();
+                    return love.x + love.size > 0;
+                });
+                
+                obstacles = obstacles.filter(obs => {
+                    obs.update();
+                    return obs.x + obs.width > 0;
+                });
+                
+                // Cek Tabrakan
+                if (checkLoveCollision()) {
+                    return; // Game paused for question
+                }
+                checkObstacleCollision(); // Check obstacle collision
+
+                // 2. Draw/Render
+                draw();
+
+                requestAnimationFrame(gameLoop);
+            }
+
+            function draw() {
+                // Clear Canvas
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Gambar Lantai
+                ctx.fillStyle = '#EBEBEB';
+                ctx.fillRect(0, canvas.height - FLOOR_HEIGHT, canvas.width, FLOOR_HEIGHT);
+
+                // Gambar Item
+                loves.forEach(love => love.draw());
+                obstacles.forEach(obs => obs.draw());
+
+                // Gambar Player
+                player.draw();
+                
+                // Skor
+                ctx.fillStyle = '#3C3C3C';
+                ctx.font = '14px "Inter"';
+                ctx.fillText(`Hati: ${lovesCollected} / ${QUESTIONS.length}`, 10, 20);
+            }
+
+            // Cek Tabrakan dengan Love
+            function checkLoveCollision() {
+                let collisionOccurred = false;
+                loves.forEach((love, index) => {
+                    // Tabrakan Player (kotak) vs Love (emoji)
+                    if (
+                        player.x < love.x + love.size &&
+                        player.x + player.size > love.x &&
+                        player.y - player.size < love.y + love.size / 2 && // player top < love bottom
+                        player.y > love.y - love.size / 2 // player bottom > love top
+                    ) {
+                        gameRunning = false; 
+                        loves.splice(index, 1); 
+                        showQuestionModal(); 
+                        collisionOccurred = true;
+                    }
+                });
+                return collisionOccurred;
+            }
+
+            // Cek Tabrakan dengan Halang Rintang
+            function checkObstacleCollision() {
+                obstacles.forEach(obs => {
+                    if (
+                        player.x < obs.x + obs.width &&
+                        player.x + player.size > obs.x &&
+                        player.y - player.size < obs.y && 
+                        player.y > obs.y - obs.height 
+                    ) {
+                        gameRunning = false; 
+                        
+                        ctx.fillStyle = 'red';
+                        ctx.font = '30px "Playfair Display"';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('Game Over!', canvas.width / 2, canvas.height / 2);
+                        ctx.font = '16px "Inter"';
+                        ctx.fillText('Cinta butuh perjuangan! Tekan "Mulai Ulang".', canvas.width / 2, canvas.height / 2 + 30);
+                        ctx.textAlign = 'start'; 
+
+                        startGameButton.textContent = "Mulai Ulang";
+                        startGameButton.disabled = false;
+                        
+                        return; 
+                    }
+                });
+            }
+            
+            // Fungsi untuk mengupdate tampilan hati rating (MENGGUNAKAN KARAKTER HEART YANG BISA DIWARNAI)
+            function updateHeartVisuals() {
+                const hearts = loveLevelDisplay.querySelectorAll('.interactive-heart');
+                hearts.forEach((heart, index) => {
+                    const level = parseInt(heart.getAttribute('data-level'));
+                    // Gunakan karakter '♥' (Black Heart Suit) yang dapat diwarnai oleh CSS
+                    heart.textContent = '♥'; 
+                    
+                    if (level <= selectedLoveLevel) {
+                        // Hati yang dipilih atau di bawahnya berwarna merah
+                        heart.style.color = '#E94E77'; // Love Red
+                    } else if (level === 10) {
+                        // Jika belum dipilih, tetapi itu level 10, gunakan warna Emas
+                        heart.style.color = '#B8860B'; 
+                    } else {
+                        // Hati yang belum dipilih berwarna abu-abu/dim
+                        heart.style.color = '#E0E0E0'; 
+                    }
+                });
+                modalTitle.textContent = selectedLoveLevel > 0 ? `Level Cinta: ${selectedLoveLevel}/10` : "Pilih Level Cintamu!";
+            }
+
+            // Fungsi untuk membuat hati interaktif
+            function createInteractiveHearts() {
+                loveLevelDisplay.innerHTML = '';
+                selectedLoveLevel = 0; // Reset level saat modal dibuka
+                
+                for (let i = 1; i <= 10; i++) {
+                    const heart = document.createElement('span');
+                    heart.className = 'interactive-heart select-none';
+                    heart.textContent = '♥'; // Menggunakan karakter yang dapat diwarnai
+                    heart.setAttribute('data-level', i);
+                    heart.style.color = '#E0E0E0'; // Set awal abu-abu
+
+                    const level = i; 
+                    
+                    if (level === 10) {
+                        // Level 10: Jadikan ini yang interaktif dan beri warna emas awal
+                        heart.classList.add('cursor-pointer');
+                        heart.style.color = '#B8860B'; 
+                        
+                        // Event untuk memilih level
+                        heart.addEventListener('click', () => {
+                            selectedLoveLevel = 10;
+                            updateHeartVisuals();
+                            modalFeedback.classList.add('hidden');
+                        });
+
+                        // Highlight on hover (lebih cerah)
+                        heart.addEventListener('mouseover', () => {
+                            heart.style.color = '#FFD700'; // Gold on hover
+                        });
+                        heart.addEventListener('mouseout', () => {
+                            updateHeartVisuals(); // Revert to selected state
+                        });
+                        
+                    } else {
+                        // Levels 1-9: Non-interaktif, dim appearance
+                        heart.style.cursor = 'default';
+                        heart.style.opacity = '0.4'; // Dim
+                        heart.style.pointerEvents = 'none'; // Pastikan tidak bisa di-klik sama sekali
+                    }
+                    
+                    loveLevelDisplay.appendChild(heart);
+                }
+                updateHeartVisuals(); // Panggil untuk memastikan visual awal sudah benar
+            }
+
+
+            function showQuestionModal() {
+                const qData = QUESTIONS[lovesCollected];
+                modalMessage.textContent = qData.q;
+                modalFeedback.classList.add('hidden');
+                modalFeedback.classList.remove('text-green-500'); // Reset feedback color
+                
+                loveLevelDisplay.classList.add('hidden'); 
+                answerInput.classList.remove('hidden'); 
+                
+                // Logic untuk pertanyaan Level Rating (Q5 BARU)
+                if (qData.type === 'level_rating') {
+                    modalTitle.textContent = "Pertanyaan Paling Penting!";
+                    answerInput.classList.add('hidden'); // Sembunyikan input
+                    loveLevelDisplay.classList.remove('hidden'); // Tampilkan level display
+                    
+                    createInteractiveHearts(); // Buat 10 hati interaktif (hanya 10 yang bisa di klik)
+                    
+                    submitAnswerButton.textContent = "Kirim Jawaban Cinta";
+                    submitAnswerButton.classList.add('bg-love-red', 'hover:bg-love-red/80');
+                    submitAnswerButton.classList.remove('bg-green-600', 'hover:bg-green-700');
+
+                } else {
+                    // Logic untuk pertanyaan Freetext
+                    modalTitle.textContent = `Hati Cinta ke-${lovesCollected + 1}`;
+                    answerInput.classList.remove('hidden'); 
+                    submitAnswerButton.textContent = "Jawab & Lanjut";
+                    submitAnswerButton.classList.remove('bg-green-600', 'hover:bg-green-700');
+                    submitAnswerButton.classList.add('bg-love-red', 'hover:bg-love-red/80');
+                    answerInput.value = '';
+                    answerInput.focus();
+                }
+
+                submitAnswerButton.disabled = false;
+                modal.classList.remove('hidden');
+                submitAnswerButton.onclick = submitAnswer;
+            }
+
+            // Fungsi untuk merender jawaban di bawah game
+            function renderAnswers() {
+                // Tampilkan section ringkasan jika sudah ada jawaban
+                if (storedAnswers.length > 0) {
+                    summarySection.classList.remove('hidden');
+                } else {
+                    summarySection.classList.add('hidden');
+                }
+
+                answersContainer.innerHTML = storedAnswers.map(item => `
+                    <div class="p-4 bg-white rounded-lg shadow-md border-l-4 ${item.type === 'level_rating' ? 'border-green-500' : 'border-love-red'}">
+                        <p class="text-xs font-semibold text-gray-500 mb-1">PERTANYAAN ${item.index + 1}</p>
+                        <p class="font-bold text-text-dark">${item.question}</p>
+                        <p class="mt-2 text-primary font-serif-premium italic">${item.answer}</p>
+                    </div>
+                `).join('');
+            }
+
+            function submitAnswer() {
+                const qData = QUESTIONS[lovesCollected];
+                
+                // 1. LOGIC LEVEL RATING (Q5 BARU)
+                if (qData.type === 'level_rating') {
+                    if (selectedLoveLevel === 0) {
+                        modalFeedback.textContent = "Pilih dulu level cintamu, Sayang! Sentuh hati Level 10 di atas.";
+                        modalFeedback.classList.remove('hidden');
+                        modalFeedback.classList.add('text-red-500');
+                        return;
+                    }
+                    
+                    submitAnswerButton.disabled = true;
+                    
+                    // Membuat visual hati (merah/abu-abu) untuk tampilan hasil akhir
+                    const loveVisuals = Array(10).fill('♡').map((v, i) => (i < selectedLoveLevel ? '❤️' : '♡')).join('');
+                    const levelAnswer = loveVisuals + ` (Level ${selectedLoveLevel}/10)`; 
+                    
+                    // STORE ANSWER
+                    storedAnswers.push({
+                        index: lovesCollected,
+                        question: qData.q,
+                        answer: levelAnswer,
+                        type: qData.type
+                    });
+                    renderAnswers(); 
+
+                    modalFeedback.textContent = `Jawabanmu: Level ${selectedLoveLevel}/10! Sempurna! Lanjut ke kejutan!`;
+                    modalFeedback.classList.remove('text-red-500', 'hidden');
+                    modalFeedback.classList.add('text-green-500');
+
+                    lovesCollected++; 
+                    loveCountElement.textContent = lovesCollected;
+                    
+                    setTimeout(() => {
+                        modal.classList.add('hidden');
+                        showWinAnimation();
+                    }, 3000); 
+                    return;
+                }
+
+                // 2. LOGIC FREETEXT (Q1-Q4)
+                if (qData.type === 'freetext') {
+                    const userAnswer = answerInput.value.trim();
+                    if (userAnswer === "") {
+                        modalFeedback.textContent = "Jawaban tidak boleh kosong, Sayang. Tolong diisi!";
+                        modalFeedback.classList.remove('hidden');
+                        modalFeedback.classList.add('text-red-500');
+                        answerInput.focus();
+                        return; 
+                    }
+                    
+                    submitAnswerButton.disabled = true;
+
+                    // STORE ANSWER
+                    storedAnswers.push({
+                        index: lovesCollected,
+                        question: qData.q,
+                        answer: userAnswer,
+                        type: qData.type
+                    });
+                    renderAnswers(); 
+                    
+                    // Jawaban freetext selalu diterima
+                    modalFeedback.textContent = "Jawabanmu sangat menyentuh! Melanjutkan Petualangan.";
+                    modalFeedback.classList.remove('text-red-500', 'hidden');
+                    modalFeedback.classList.add('text-green-500');
+                    
+                    lovesCollected++;
+                    loveCountElement.textContent = lovesCollected;
+
+                    setTimeout(() => {
+                        modal.classList.add('hidden');
+                        submitAnswerButton.disabled = false;
+                        
+                        if (lovesCollected < QUESTIONS.length) {
+                            gameRunning = true;
+                            requestAnimationFrame(gameLoop);
+                        }
+                    }, 2000); 
+                    return;
+                }
+            }
+            
+            function showWinAnimation() {
+                winAnimation.classList.remove('hidden');
+            }
+            
+            // Handler untuk tombol "Kembali ke Menu Utama / Main Lagi" di layar kemenangan
+            restartButton.addEventListener('click', () => {
+                // Panggil resetGameState untuk mereset game TAPI mempertahankan jawaban
+                resetGameState(); 
+                // Opsional: scroll ke bagian game
+                document.getElementById('game-section').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Handler untuk tombol "Hapus Semua Jawaban" yang baru
+            clearAnswersButton.addEventListener('click', () => {
+                // Menggunakan confirm() sederhana karena kita tidak dapat menggunakan modal kustom di sini.
+                if (window.confirm('Apakah Anda yakin ingin menghapus semua riwayat jawaban dan memulai petualangan cinta dari awal?')) {
+                    fullReset(); 
+                }
+            });
+
+
+            // Event Listener untuk Lompatan
+            function handleJump(e) {
+                if (gameRunning && (e.code === 'Space' || e.type === 'click' || e.type === 'touchstart')) {
+                    if (e.code === 'Space') e.preventDefault(); 
+                    player.jump();
+                }
+            }
+
+            // Memulai Game (Tombol Mulai Game)
+            startGameButton.addEventListener('click', () => {
+                if (!gameRunning) {
+                    // Hanya reset state game, bukan jawaban
+                    resetGameState(); 
+                    gameRunning = true;
+                    startGameButton.textContent = "Game Berjalan...";
+                    startGameButton.disabled = true;
+                    requestAnimationFrame(gameLoop);
+                }
+            });
+            
+            // Event listener untuk melompat
+            document.addEventListener('keydown', handleJump);
+            canvas.addEventListener('click', handleJump);
+            canvas.addEventListener('touchstart', handleJump);
+            
+            // Inisialisasi awal
+            renderAnswers(); // Render jawaban yang mungkin sudah ada (walaupun di sini selalu kosong)
+            resetGameState();
+        });
+    </script>
+
+</body>
+</html>
